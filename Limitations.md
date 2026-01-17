@@ -28,7 +28,7 @@ Muxless laptops, where the dGPU routes through the iGPU (NVIDIA Optimus/AMD Swit
 
 Laptops that do have a MUX switch (where the dGPU is independent of the iGPU) are fully supported.
 
-## Software & Environment
+## Software and Environment
 
 ### 1. Built for Nitrux
 
