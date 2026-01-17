@@ -45,7 +45,9 @@ The automated input switching feature relies on the DDC/CI protocol and VCP Code
 
 Linux, Android, and BSD distributions will work out of the box. VxM also includes features to effectively virtualize Windows 10/11.
 
-macOS is currently unsupported. However, OSes that do not support UEFI booting will not be supported.
+macOS is currently unsupported (but may work in the future). 
+
+However, OSes that do not support UEFI booting will not be supported.
 
 ### 4. Anti-Cheat Compatibility
 
