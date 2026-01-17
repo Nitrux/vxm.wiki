@@ -37,4 +37,4 @@ VxM automates the complex "choreography" required for hardware passthrough, whic
 - **Not a container, runtime, Live USB creator, Linux distro, desktop environment, or—for the record—proprietary software.**
 
 > [!NOTE]
-> We don't know why anyone would think that, but one can never know, so let's clarify that.
+> We don't know why anyone would think that, but one can never know, so let's clarify.
