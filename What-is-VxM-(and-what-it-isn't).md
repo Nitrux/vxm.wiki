@@ -34,7 +34,7 @@ VxM automates the complex "choreography" required for hardware passthrough, whic
 
 - **Not an emulation layer**: It does not translate graphics calls (like VirGL or Venus). If you do not have a secondary GPU to pass through, VxM will not function.
 
-- **A closed or proprietary ecosystem or a cross-distro utility**. While VxM is designed specifically for Nitrux and doesn't aim for compatibility with other distributions (even if its building blocks do), it remains fully open-source. PRs are welcome.
+- **A closed or proprietary software or a cross-distro utility**. While VxM is designed specifically for Nitrux and doesn't aim for compatibility with other distributions (even if its building blocks do), it remains fully open-source. PRs are welcome.
 
 - **Not a container, runtime, Live USB creator, Linux distro, desktop environment, or—for the record—proprietary software.**
 
