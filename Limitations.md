@@ -10,7 +10,7 @@ Typically, an iGPU (Intel/AMD) for the Host (Nitrux) and a discrete dGPU (NVIDIA
 
 VxM uses **VFIO Passthrough** to give the guest exclusive access to the secondary card. It does **not** support "Single GPU Passthrough" (unbinding the boot GPU while the host is running), as this kills the host's graphical session.
 
-### 2. IOMMU Groups & BIOS
+### 2. IOMMU Groups and UEFI Firmware
 
 The motherboard and CPU must support IOMMU (Intel VT-d or AMD-Vi), and users must enable this feature in their UEFI firmware.
 
@@ -24,7 +24,7 @@ VxM includes logic to detect GPUs that require a ROM patch, but it does not guar
 
 ### 4. Laptop/Mobile GPUs
 
-Muxless laptops, where the dGPU routes through the iGPU (NVIDIA Optimus/AMD Switchable Graphics), are difficult to support. VxM will attempt to seize the dGPU for the VM, but depending on the firmware (see [2. IOMMU Groups & BIOS](https://github.com/Nitrux/vxm/wiki/Limitations/_edit#2-iommu-groups--bios)), it may not work.
+Muxless laptops, where the dGPU routes through the iGPU (NVIDIA Optimus/AMD Switchable Graphics), are difficult to support. VxM will attempt to seize the dGPU for the VM, but depending on the firmware (see [2. IOMMU Groups and UEFI Firmware](https://github.com/Nitrux/vxm/wiki/Limitations/_edit#2-iommu-groups-and-uefi-firmware)), it may not work.
 
 Laptops that do have a MUX switch (where the dGPU is independent of the iGPU) are fully supported.
 
