@@ -29,3 +29,7 @@ VxM mounts the `virtio-win.iso` automatically. You must load the drivers from th
 ## 8. How do I completely reset VxM?
 
 You can run the reset command or manually delete the ~/VxM directory. Note that `vxm reset` removes all disks, ISOs, and configuration files. It does not revert kernel-level static bindings.
+
+## 9. Do the NVIDIA drivers work with VxM in Windows?
+
+Yes. The NVIDIA Windows drivers are fully installable and functional when Windows is a Guest OS.
