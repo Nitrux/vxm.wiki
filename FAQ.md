@@ -25,3 +25,7 @@ Yes. VxM automatically initializes a software TPM (swtpm) on a UNIX socket and c
 ## 7. How do I install network and storage drivers during Windows installation?
 
 VxM mounts the `virtio-win.iso` automatically. You must load the drivers from this ISO during the Windows setup process to see the virtual disk and network adapter.
+
+## 8. How do I completely reset VxM?
+
+You can run the reset command or manually delete the ~/VxM directory. Note that `vxm reset` removes all disks, ISOs, and configuration files. It does not revert kernel-level static bindings.
