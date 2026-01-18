@@ -22,6 +22,6 @@ By default, the main disk is at `~/VxM/images/guest.img`. The directory structur
 
 Yes. VxM automatically initializes a software TPM (swtpm) on a UNIX socket and configures QEMU with the necessary OVMF Secure Boot firmware found on your system.
 
-## 7. How do I install network/storage drivers during Windows installation?
+## 7. How do I install network and storage drivers during Windows installation?
 
 VxM mounts the `virtio-win.iso` automatically. You must load the drivers from this ISO during the Windows setup process to see the virtual disk and network adapter.
