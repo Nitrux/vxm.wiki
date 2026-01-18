@@ -16,7 +16,7 @@
 * [1. Built for Nitrux](https://github.com/Nitrux/vxm/wiki/Limitations#1-built-for-nitrux)
 * [2. Monitor DDC/CI](https://github.com/Nitrux/vxm/wiki/Limitations#2-monitor-ddcci-support)
 * [3. Guest OS Support](https://github.com/Nitrux/vxm/wiki/Limitations#3-guest-os-support)
-* [4. Anti-Cheat](https://github.com/Nitrux/vxm/wiki/Limitations#4-anti-cheat-compatibility)
+* [4. Anti-Cheat Compatibility](https://github.com/Nitrux/vxm/wiki/Limitations#4-anti-cheat-compatibility)
 
 ### [[FAQ]]
 * [1. Single GPU Support?](https://github.com/Nitrux/vxm/wiki/Limitations#4-anti-cheat-compatibility)
