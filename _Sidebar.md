@@ -31,6 +31,7 @@
 ### [[Troubleshooting]]
 * [1. Black Screen on Boot](https://github.com/Nitrux/vxm/wiki/FAQ#7-how-do-i-install-networkstorage-drivers-during-windows-installation)
 * [2. IOMMU Group Error](https://github.com/Nitrux/vxm/wiki/FAQ#7-how-do-i-install-networkstorage-drivers-during-windows-installation)
+* [3. Session crashed after the VM stopped](https://github.com/Nitrux/vxm/wiki/Troubleshooting#3-session-crashed-after-the-vm-stopped)
 
 ---
 * [Return to Repo](https://github.com/Nitrux/vxm)
