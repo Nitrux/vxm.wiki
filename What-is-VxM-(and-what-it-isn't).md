@@ -13,9 +13,8 @@ graph TD
     end
 
     subgraph Host ["Host: Nitrux OS"]
-        KDE["Plasma Desktop"]
         Orchestrator["VxM Orchestrator"]
-        KDE -->|Uses| iGPU
+        Hyprland -->|Uses| iGPU
     end
 
     subgraph Virtualization ["Virtualization Layer"]
@@ -29,7 +28,7 @@ graph TD
     end
 
     %% Connections
-    Input -->|Default| KDE
+    Input -->|Default| Hyprland
     Input -.->|Ctrl+Ctrl Toggle| InputLinux
     InputLinux -->|Injects| Guest
     
