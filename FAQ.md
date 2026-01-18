@@ -8,7 +8,7 @@ If the VM crashed, hugepages might still be reserved. VxM attempts to restore or
 
 ## 4. How do I release my mouse/keyboard from the VM?
 
-Tap the Left Ctrl key twice (tap-tap) or the Right Ctrl key twice (tap-tap).
+Tap the <kbd>R Ctrl</kbd> key, then the <kbd>L Ctrl</kbd> key in a sequence.
 
 ## 5. Can I use Looking Glass?
 
