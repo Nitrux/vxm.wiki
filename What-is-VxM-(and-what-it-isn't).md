@@ -63,7 +63,7 @@ VxM automates the complex "choreography" required for hardware passthrough, whic
 
 - **Built by and for Nitrux**: We build VxM to integrate with Nitrux's immutable root architecture, overlay system, and security model.
 
-- **A "Dual-Boot" killer**: We did not design it for users who need to run high-performance workloads (gaming, CAD, Adobe Suite) in a secondary OS without rebooting their machine.
+- **A "Dual-Boot" killer**: We design it for users who need to run high-performance workloads (gaming, CAD, Adobe Suite) in a secondary OS without rebooting their machine.
 
 ## 3. What VxM isn't?
 
