@@ -6,22 +6,22 @@ No. VxM architecture relies strictly on VFIO Passthrough, which demands exclusiv
 
 If the VM crashed, hugepages might still be reserved. VxM attempts to restore original hugepage counts, but you can force a reset by rebooting or manually clearing `/sys/kernel/mm/hugepages`.
 
-## 4. How do I release my mouse/keyboard from the VM?
+## 3. How do I release my mouse/keyboard from the VM?
 
 Tap the <kbd>R Ctrl</kbd> key, then the <kbd>L Ctrl</kbd> key in a sequence.
 
-## 5. Can I use Looking Glass?
+## 4. Can I use Looking Glass?
 
 Yes. VxM automatically creates the shared memory file with a default size of 128 MB (sufficient for 4K resolutions). You just need to run the Looking Glass client on the host.
 
-## 6. Where is the virtual disk located?
+## 5. Where is the virtual disk located?
 
 By default, the main disk is at `~/VxM/images/guest.img`. The directory structure is created automatically during the first run.
 
-## 7. Does Windows 11 work?
+## 6. Does Windows 11 work?
 
 Yes. VxM automatically initializes a software TPM (swtpm) on a UNIX socket and configures QEMU with the necessary OVMF Secure Boot firmware found on your system.
 
-## 8. How do I install network/storage drivers during Windows installation?
+## 7. How do I install network/storage drivers during Windows installation?
 
 VxM mounts the `virtio-win.iso` automatically. You must load the drivers from this ISO during the Windows setup process to see the virtual disk and network adapter.
