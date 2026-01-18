@@ -26,12 +26,11 @@
 * [5. Disk Location](https://github.com/Nitrux/vxm/wiki/FAQ#5-where-is-the-virtual-disk-located)
 * [6. Windows 11 Support](https://github.com/Nitrux/vxm/wiki/FAQ#6-does-windows-11-work)
 * [7. Windows Drivers](https://github.com/Nitrux/vxm/wiki/FAQ#7-how-do-i-install-networkstorage-drivers-during-windows-installation)
-* [8. Full Reset](https://github.com/Nitrux/vxm/wiki/FAQ#)
+* [8. Full Reset](https://github.com/Nitrux/vxm/wiki/FAQ#8-how-do-i-completely-reset-vxm)
 
 ### [[Troubleshooting]]
 * [1. Black Screen on Boot](https://github.com/Nitrux/vxm/wiki/FAQ#7-how-do-i-install-networkstorage-drivers-during-windows-installation)
 * [2. IOMMU Group Error](https://github.com/Nitrux/vxm/wiki/FAQ#7-how-do-i-install-networkstorage-drivers-during-windows-installation)
-* [3. Full Reset](https://github.com/Nitrux/vxm/wiki/FAQ#7-how-do-i-install-networkstorage-drivers-during-windows-installation)
 
 ---
 * [Return to Repo](https://github.com/Nitrux/vxm)
