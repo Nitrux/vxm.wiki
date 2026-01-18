@@ -2,17 +2,13 @@
 
 No. VxM architecture relies strictly on VFIO Passthrough, which demands exclusive hardware access. You need one GPU for the Host (Nitrux) and a secondary GPU for the Guest. Attempting to unbind your primary boot GPU while the session is active is not supported.
 
-## 2. Does VxM support NVIDIA Optimus or "Hybrid Graphics" laptops?
+## 2. Why is my RAM usage so high when the VM is off?
 
-Yes, but with restrictions. If your laptop has a muxless design (dGPU frames routed through iGPU), dynamic unbinding is unstable. VxM detects isMobileGpu and will likely enforce "Static Binding" (binding the GPU to vfio-pci at boot) to ensure stability.
-
-## 3. Why is my RAM usage so high when the VM is off?
-
-If the VM crashed cleanly, hugepages might still be reserved. VxM attempts to restore original hugepage counts, but you can force a reset by rebooting or manually clearing `/sys/kernel/mm/hugepages`.
+If the VM crashed, hugepages might still be reserved. VxM attempts to restore original hugepage counts, but you can force a reset by rebooting or manually clearing `/sys/kernel/mm/hugepages`.
 
 ## 4. How do I release my mouse/keyboard from the VM?
 
-Double-tap the Left Ctrl and Right Ctrl keys simultaneously. VxM uses QEMU's input-linux with the grab_toggle=ctrl-ctrl argument to instantly switch control between Host and Guest.
+Tap the Left Ctrl key twice (tap-tap) or the Right Ctrl key twice (tap-tap).
 
 ## 5. Can I use Looking Glass?
 
