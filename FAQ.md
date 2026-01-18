@@ -14,18 +14,18 @@ If the VM crashed cleanly, hugepages might still be reserved. VxM attempts to re
 
 Double-tap the Left Ctrl and Right Ctrl keys simultaneously. VxM uses QEMU's input-linux with the grab_toggle=ctrl-ctrl argument to instantly switch control between Host and Guest.
 
-## 6. Can I use Looking Glass?
+## 5. Can I use Looking Glass?
 
 Yes. VxM automatically creates the shared memory file with a default size of 128 MB (sufficient for 4K resolutions). You just need to run the Looking Glass client on the host.
 
-## 7. Where is the virtual disk located?
+## 6. Where is the virtual disk located?
 
 By default, the main disk is at `~/VxM/images/guest.img`. The directory structure is created automatically during the first run.
 
-## 8. Does Windows 11 work?
+## 7. Does Windows 11 work?
 
 Yes. VxM automatically initializes a software TPM (swtpm) on a UNIX socket and configures QEMU with the necessary OVMF Secure Boot firmware found on your system.
 
-## 9. How do I install network/storage drivers during Windows installation?
+## 8. How do I install network/storage drivers during Windows installation?
 
 VxM mounts the `virtio-win.iso` automatically. You must load the drivers from this ISO during the Windows setup process to see the virtual disk and network adapter.
