@@ -4,6 +4,45 @@
 
 Unlike traditional virtualization solutions that rely on emulated graphics or translation layers (which introduce significant latency), VxM leverages **VFIO PCI passthrough** to provide the guest OS with direct, bare-metal access to hardware resources. This architecture eliminates virtualization overhead for graphics and input, making the guest indistinguishable from a natively installed OS.
 
+```mermaid
+graph TD
+    subgraph Hardware ["Workstation Hardware"]
+        iGPU["Primary GPU (Intel/AMD)"]
+        dGPU["Secondary GPU (Nvidia/AMD)"]
+        Input["Keyboard & Mouse"]
+    end
+
+    subgraph Host ["Host: Nitrux OS"]
+        KDE["Plasma Desktop"]
+        Orchestrator["VxM Orchestrator"]
+        KDE -->|Uses| iGPU
+    end
+
+    subgraph Virtualization ["Virtualization Layer"]
+        QEMU["QEMU / KVM process"]
+        InputLinux["Input-Linux (Evdev Passthrough)"]
+    end
+
+    subgraph Guest ["Guest: Windows 11"]
+        Game["Games / Apps"]
+        Driver["Native GPU Driver"]
+    end
+
+    %% Connections
+    Input -->|Default| KDE
+    Input -.->|Ctrl+Ctrl Toggle| InputLinux
+    InputLinux -->|Injects| Guest
+    
+    Orchestrator -->|Manages| QEMU
+    QEMU -->|VFIO Passthrough| dGPU
+    Driver -->|Direct Access| dGPU
+    
+    %% Styling
+    style dGPU fill:#f96,stroke:#333,stroke-width:2px
+    style Guest fill:#bfb,stroke:#333,stroke-width:2px
+    style Host fill:#bbf,stroke:#333,stroke-width:2px
+```
+
 ## 1. Key Features
 
 VxM automates the complex "choreography" required for hardware passthrough, which is typically done manually via shell scripts or complex libvirt XML edits.
