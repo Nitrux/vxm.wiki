@@ -49,7 +49,7 @@ Linux, Android, and BSD distributions will work out of the box. VxM also include
 
 macOS is currently unsupported (but may work in the future). 
 
-However, OSes that do not support UEFI booting will not be supported.
+However, OSes that do not support UEFI booting are out of scope and are fully unsupported.
 
 ### 4. Anti-Cheat Compatibility
 
