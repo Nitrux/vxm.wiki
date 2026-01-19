@@ -1,6 +1,6 @@
 ## 1. My monitor switches to a black screen when the VM starts
 
-Likely, the DDC/CI automation is working correctly, but the Guest OS hasn't yet initialized the display driver. VxM sends VCP code 0x60 (Input Source) to your monitor immediately upon VM launch. Give Windows a moment to boot.
+Likely, the DDC/CI automation is working correctly, but the Guest OS hasn't yet initialized the display driver. VxM sends VCP code 0x60 (Input Source) to your monitor immediately upon VM launch. Give the Guest OS a moment to boot.
 
 ## 2. I get an "IOMMU Group" error
 
