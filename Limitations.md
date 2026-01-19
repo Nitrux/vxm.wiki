@@ -32,7 +32,7 @@ Laptops that do have a MUX switch (where the dGPU is independent of the iGPU) ar
 
 ### 1. Built for Nitrux
 
-VxM is a **specialized orchestrator for Nitrux**. It relies on Nitrux-specific paths, the immutable overlay system, the distribution's security model, and the distribution's packaged software. It is not packaged or tested for other distributions.
+VxM is a **specialized orchestrator for Nitrux**. It relies on Nitrux-specific paths, the immutable overlay system, the distribution's security model, and the distribution's packaged software. We do not build, test, or design VxM for use on other distributions.
 
 ### 2. Monitor DDC/CI Support
 
