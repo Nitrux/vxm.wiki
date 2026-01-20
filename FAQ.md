@@ -14,6 +14,9 @@ Tap the <kbd>R Ctrl</kbd> key, then the <kbd>L Ctrl</kbd> key in a sequence.
 
 Yes. VxM automatically creates the shared memory file with a default size of 128 MB (sufficient for 4K resolutions). You just need to run the Looking Glass client on the host.
 
+> [!NOTE]
+> The Looking Glass client that runs inside the VM to capture the screen is officially supported only on Windows
+
 ## 5. Where is the virtual disk located?
 
 By default, the main disk is at `~/VxM/images/guest.img`. The directory structure is created automatically during the first run.
