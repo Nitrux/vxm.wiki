@@ -35,7 +35,7 @@ Laptops that do have a MUX switch (where the dGPU is independent of the iGPU) ar
 VxM is a **specialized orchestrator for Nitrux**. It relies on Nitrux-specific paths, the immutable overlay system, the distribution's security model, and the distribution's packaged software. 
 
 > [!WARNING]
-> Using VxM in other distributions is out of scope and is fully unsupported. Please do not open issues regarding this use case; they will be closed.
+> Using VxM in other Linux distributions is out of scope and is a fully unsupported use case. Please do not open issues regarding this use case; they will be closed.
 
 ### 2. Monitor DDC/CI Support
 
