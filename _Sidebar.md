@@ -7,14 +7,14 @@
 
 ### [[Limitations]]
 **Hardware Constraints**
-* [1. Dual GPUs Mandatory](https://github.com/Nitrux/vxm/wiki/Limitations#1-dual-gpus-are-mandatory)
-* [2. IOMMU & UEFI](https://github.com/Nitrux/vxm/wiki/Limitations#2-iommu-groups-and-uefi-firmware)
-* [3. AMD Reset Bug](https://github.com/Nitrux/vxm/wiki/Limitations#3-stubborn-hardware-amd-reset-bug)
+* [1. Dual GPUs are Mandatory](https://github.com/Nitrux/vxm/wiki/Limitations#1-dual-gpus-are-mandatory)
+* [2. IOMMU Groups and UEFI Firmware](https://github.com/Nitrux/vxm/wiki/Limitations#2-iommu-groups-and-uefi-firmware)
+* [3. "Stubborn" Hardware (AMD Reset Bug)](https://github.com/Nitrux/vxm/wiki/Limitations#3-stubborn-hardware-amd-reset-bug)
 * [4. Laptop/Mobile GPUs](https://github.com/Nitrux/vxm/wiki/Limitations#4-laptopmobile-gpus)
 
 **Software Environment**
 * [1. Built for Nitrux](https://github.com/Nitrux/vxm/wiki/Limitations#1-built-for-nitrux)
-* [2. Monitor DDC/CI](https://github.com/Nitrux/vxm/wiki/Limitations#2-monitor-ddcci-support)
+* [2. Monitor DDC/CI Support](https://github.com/Nitrux/vxm/wiki/Limitations#2-monitor-ddcci-support)
 * [3. Guest OS Support](https://github.com/Nitrux/vxm/wiki/Limitations#3-guest-os-support)
 * [4. Anti-Cheat Compatibility](https://github.com/Nitrux/vxm/wiki/Limitations#4-anti-cheat-compatibility)
 
