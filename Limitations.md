@@ -45,9 +45,9 @@ The automated input switching feature relies on the DDC/CI protocol and VCP Code
 
 ### 3. Guest OS Support
 
-Linux, Android, and BSD distributions will work out of the box. VxM also includes features to effectively virtualize Windows 10/11.
+Linux (x86-64), Android (x86-64), and BSD (x86-64) distributions will work out of the box. VxM also includes features to effectively virtualize Windows 10/11.
 
-macOS is currently unsupported (but may work in the future). 
+macOS (x86-64) is currently unsupported (but may work in the future). 
 
 However, OSes that do not support UEFI booting are out of scope and are fully unsupported.
 
