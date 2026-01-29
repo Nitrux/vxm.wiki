@@ -30,8 +30,8 @@
 * [9. NVIDIA Drivers](https://github.com/Nitrux/vxm/wiki/FAQ#9-do-the-nvidia-drivers-work-with-vxm-in-windows)
 
 ### [[Troubleshooting]]
-* [1. Black Screen on Boot](https://github.com/Nitrux/vxm/wiki/FAQ#7-how-do-i-install-networkstorage-drivers-during-windows-installation)
-* [2. IOMMU Group Error](https://github.com/Nitrux/vxm/wiki/FAQ#7-how-do-i-install-networkstorage-drivers-during-windows-installation)
+* [1. My monitor switches to a black screen when the VM starts](https://github.com/Nitrux/vxm/wiki/Troubleshooting#1-my-monitor-switches-to-a-black-screen-when-the-vm-starts)
+* [2. I get an "IOMMU Group" error](https://github.com/Nitrux/vxm/wiki/Troubleshooting#2-i-get-an-iommu-group-error)
 * [3. Session crashed after the VM stopped](https://github.com/Nitrux/vxm/wiki/Troubleshooting#3-session-crashed-after-the-vm-stopped)
 
 ---
