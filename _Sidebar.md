@@ -19,15 +19,15 @@
 * [4. Anti-Cheat Compatibility](https://github.com/Nitrux/vxm/wiki/Limitations#4-anti-cheat-compatibility)
 
 ### [[FAQ]]
-* [1. Single GPU Support?](https://github.com/Nitrux/vxm/wiki/Limitations#4-anti-cheat-compatibility)
-* [2. High RAM Usage?](https://github.com/Nitrux/vxm/wiki/FAQ#2-why-is-my-ram-usage-so-high-when-the-vm-is-off)
-* [3. Release Input (Ctrl+Ctrl)](https://github.com/Nitrux/vxm/wiki/FAQ#3-how-do-i-release-my-mousekeyboard-from-the-vm)
-* [4. Looking Glass?](https://github.com/Nitrux/vxm/wiki/FAQ#4-can-i-use-looking-glass)
-* [5. Disk Location](https://github.com/Nitrux/vxm/wiki/FAQ#5-where-is-the-virtual-disk-located)
-* [6. Windows 11 Support](https://github.com/Nitrux/vxm/wiki/FAQ#6-does-windows-11-work)
-* [7. Windows Drivers](https://github.com/Nitrux/vxm/wiki/FAQ#7-how-do-i-install-networkstorage-drivers-during-windows-installation)
-* [8. Full Reset](https://github.com/Nitrux/vxm/wiki/FAQ#8-how-do-i-completely-reset-vxm)
-* [9. NVIDIA Drivers](https://github.com/Nitrux/vxm/wiki/FAQ#9-do-the-nvidia-drivers-work-with-vxm-in-windows)
+* [1. Can I use VxM with a single GPU?](https://github.com/Nitrux/vxm/wiki/Limitations#4-anti-cheat-compatibility)
+* [2. Why is my RAM usage so high when the VM is off?](https://github.com/Nitrux/vxm/wiki/FAQ#2-why-is-my-ram-usage-so-high-when-the-vm-is-off)
+* [3. How do I release my mouse/keyboard from the VM?](https://github.com/Nitrux/vxm/wiki/FAQ#3-how-do-i-release-my-mousekeyboard-from-the-vm)
+* [4. Can I use Looking Glass?](https://github.com/Nitrux/vxm/wiki/FAQ#4-can-i-use-looking-glass)
+* [5. Where is the virtual disk located?](https://github.com/Nitrux/vxm/wiki/FAQ#5-where-is-the-virtual-disk-located)
+* [6. Does Windows 11 work?](https://github.com/Nitrux/vxm/wiki/FAQ#6-does-windows-11-work)
+* [7. How do I install network and storage drivers during Windows installation?](https://github.com/Nitrux/vxm/wiki/FAQ#7-how-do-i-install-networkstorage-drivers-during-windows-installation)
+* [8. How do I reset VxM?](https://github.com/Nitrux/vxm/wiki/FAQ#8-how-do-i-completely-reset-vxm)
+* [9. Do the NVIDIA drivers work with VxM in Windows?](https://github.com/Nitrux/vxm/wiki/FAQ#9-do-the-nvidia-drivers-work-with-vxm-in-windows)
 
 ### [[Troubleshooting]]
 * [1. My monitor switches to a black screen when the VM starts](https://github.com/Nitrux/vxm/wiki/Troubleshooting#1-my-monitor-switches-to-a-black-screen-when-the-vm-starts)
