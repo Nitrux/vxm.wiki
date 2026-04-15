@@ -1,6 +1,6 @@
 # Overview
 
-**VxM** is a specialized hypervisor orchestration utility designed exclusively for **Nitrux**. It enables multi-GPU workstations to run the host operating system (Nitrux) and a guest operating system (e.g., Windows 11) simultaneously, with each OS having exclusive control over its own dedicated graphics card.
+**VxM** is a specialized hypervisor orchestration utility designed exclusively for **Nitrux**. It enables multi-GPU workstations to run the host (Nitrux) and a guest (e.g., Windows 11) simultaneously, with each OS having exclusive control over its own dedicated graphics card.
 
 Unlike traditional virtualization solutions that rely on emulated graphics or translation layers (which introduce significant latency), VxM leverages **VFIO PCI passthrough** to provide the guest OS with direct, bare-metal access to hardware resources. This architecture eliminates virtualization overhead for graphics and input, making the guest indistinguishable from a natively installed OS.
 
