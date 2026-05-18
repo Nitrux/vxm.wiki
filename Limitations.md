@@ -24,7 +24,7 @@ VxM includes logic to detect GPUs that require a ROM patch, but it does not guar
 
 ### 4. Laptop/Mobile GPUs
 
-Muxless laptops, where the dGPU routes through the iGPU (NVIDIA Optimus/AMD Switchable Graphics), are difficult to support. VxM will attempt to seize the dGPU for the VM, but depending on the firmware (see [2. IOMMU Groups and UEFI Firmware](https://github.com/Nitrux/vxm/wiki/Limitations/_edit#2-iommu-groups-and-uefi-firmware)), it may not work.
+Muxless laptops, where the dGPU routes through the iGPU (NVIDIA Optimus/AMD Switchable Graphics), are difficult to support. VxM will attempt to seize the dGPU for the VM, but depending on the firmware (see [2. IOMMU Groups and UEFI Firmware](Limitations#2-iommu-groups-and-uefi-firmware)), it may not work.
 
 Laptops that do have a MUX switch (where the dGPU is independent of the iGPU) are fully supported.
 
