@@ -48,7 +48,7 @@ VxM automates the complex "choreography" required for hardware passthrough, whic
 
 - **Zero-latency input**: Implements a software-based KVM using `input-linux`.
 
-- **Dynamic driver isolation**: Automatically unbinds the secondary GPU from the host driver (e.g., `amdgpu` or `nvidia`) and binds it to `vfio-pci` on demand. It safely rebinds the device to the host when the VM shuts down.
+- **Boot-time VFIO isolation**: Requires the selected secondary GPU and its audio function to be pre-bound to `vfio-pci`. VxM verifies the bindings before launching the VM and attempts to restore the host drivers after shutdown.
 
 - **DDC/CI display automation**: Eliminates the need to switch monitor inputs manually. VxM sends DDC commands to your monitor to physically switch inputs (e.g., from DisplayPort to HDMI) when the guest starts and stops.
 
