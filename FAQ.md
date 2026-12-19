@@ -1,38 +1,47 @@
 ## 1. Can I use VxM with a single GPU?
 
-No. VxM architecture relies strictly on VFIO Passthrough, which demands exclusive hardware access. You need one GPU for the Host (Nitrux) and a secondary GPU for the Guest. Attempting to unbind your primary boot GPU while the session is active is not supported.
+Yes. Create a VM with **Standard display** to use virtual graphics on a single-GPU system. GPU passthrough is optional and requires a dedicated secondary GPU. The host's primary GPU is unavailable for passthrough in the graphical manager.
 
-## 2. Why is my RAM usage so high when the VM is off?
+## 2. How do I create and run a virtual machine?
 
-If the VM crashed, hugepages might still be reserved. VxM attempts to restore original hugepage counts, but you can force a reset by rebooting or manually clearing `/sys/kernel/mm/hugepages`.
+Launch `vxm-gui`, choose **New Virtual Machine**, select an installation image, and configure the guest. Use **Standard display** for a virtual display, or choose **GPU passthrough** if the host meets its requirements. Creating a VM and starting it are separate actions. The `vxm` CLI can also manage VMs; run `vxm` without arguments for its current command list.
 
-## 3. How do I release my mouse/keyboard from the VM?
+## 3. Why is my RAM usage high after a VM stops?
 
-Tap the <kbd>R Ctrl</kbd> key, then the <kbd>L Ctrl</kbd> key in a sequence.
+VxM may reserve hugepages for a running VM when enough pages are available, and attempts to restore the previous allocation when the VM exits. If a forced termination or host failure leaves memory reserved, rebooting the host clears the stale VM allocation.
 
-## 4. Can I use Looking Glass?
+## 4. How do I release keyboard and mouse input?
 
-Yes. VxM automatically creates the shared memory file with a default size of 128 MB (sufficient for 4K resolutions). You just need to run the Looking Glass client on the host.
+In the SPICE console, use **Release Keyboard Focus** from the Keyboard menu. When using evdev input passthrough, press Right Ctrl followed by Left Ctrl to release the captured input.
 
-> [!NOTE]
-> The Looking Glass client that runs inside the VM to capture the screen is officially supported only on Windows.
+## 5. Can I use Looking Glass?
 
-## 5. Where is the virtual disk located?
+Yes. VxM can provide IVSHMEM for Looking Glass when it is enabled in the VM configuration. The default shared-memory allocation is 128 MB. Run the Looking Glass client in the guest and host, following the Looking Glass setup instructions for your guest operating system.
 
-By default, the main disk is at `~/VxM/images/guest.img`. The directory structure is created automatically during the first run.
+## 6. Where are the virtual disks stored?
 
-## 6. Does Windows 11 work?
+A VM created through the library stores its files in `~/VxM/machines/<UUID>/`; the primary disk is `guest.img` inside that directory. The legacy/default VM uses `~/VxM/images/guest.img`. You can export a VM to a portable directory from the GUI or with `vxm export`.
 
-Yes. VxM automatically initializes a software TPM (swtpm) on a UNIX socket and configures QEMU with the necessary OVMF Secure Boot firmware found on your system.
+## 7. Does Windows 11 work?
 
-## 7. How do I install network and storage drivers during Windows installation?
+VxM supports UEFI firmware and a software TPM for guests that need TPM 2.0. Secure Boot can be configured in the VM's settings. Windows installation may also require drivers for the selected virtual storage or network devices.
 
-VxM mounts the `virtio-win.iso` automatically. You must load the drivers from this ISO during the Windows setup process to see the virtual disk and network adapter.
+## 8. How do I install storage or network drivers during Windows setup?
 
-## 8. How do I reset VxM?
+If Windows Setup does not include a driver for the virtual disk or network adapter, load the matching driver during setup. VxM can provide the VirtIO driver ISO for x86-64 guests; the selected device model determines which drivers the guest needs.
 
-You can run the reset command or manually delete the ~/VxM directory. Note that `vxm reset` removes all disks, ISOs, and configuration files.
+## 9. Can I transfer files between the host and guest?
 
-## 9. Do the NVIDIA drivers work with VxM in Windows?
+For standard-display VMs, enable file transfer or shared folders in the VM's Host Integration settings. File transfer uses the SPICE guest agent, so the guest needs compatible SPICE guest tools. You can also send files by dropping them into the console when transfer is available.
 
-Yes. The NVIDIA Windows drivers are fully installable and functional when Windows is a Guest OS.
+## 10. How do I import, export, or back up a VM?
+
+Use the library's Import and Export actions, or the `vxm import` and `vxm export` commands. VxM can import a disk image or an exported VxM directory. Snapshots save a VM state for later restoration; export a VM directory when you need a portable copy.
+
+## 11. How do I reset VxM?
+
+The `vxm reset` command removes VxM's stored files and configuration, including VM disks. Back up or export any VMs you want to keep before using it.
+
+## 12. Do NVIDIA drivers work in a Windows guest?
+
+NVIDIA drivers can be installed in Windows. Using a physical NVIDIA GPU in the guest requires GPU passthrough and the associated hardware requirements.

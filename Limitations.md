@@ -1,57 +1,43 @@
-While we designed VxM to automate much of the VFIO process, specific hardware and software constraints still apply. Please review these limitations before using the tool.
+VxM supports both standard virtual machines and GPU passthrough. The hardware requirements below apply to passthrough unless stated otherwise.
 
 ## Hardware Constraints
 
-### 1. Dual GPUs are Mandatory
+### 1. GPU Passthrough Requires a Dedicated GPU
 
-VxM **strictly requires** two separate graphics processing units.
+A standard-display VM can run on a single-GPU host. GPU passthrough requires a secondary GPU that can be dedicated to the guest; the host's primary GPU must remain available to Nitrux. The graphical manager does not offer the primary host GPU as a passthrough device.
 
-Typically, an iGPU (Intel/AMD) for the Host (Nitrux) and a discrete dGPU (NVIDIA/AMD) for the Guest.
+The GPU and its associated functions, such as audio, must be available to VFIO. Static GPU binding reserves selected devices during boot and requires a host reboot to apply or remove. Check the binding state in VxM before starting a passthrough VM.
 
-VxM uses **VFIO Passthrough** to give the guest exclusive access to the secondary card. It does **not** support "Single GPU Passthrough" (unbinding the boot GPU while the host is running), as this kills the host's graphical session.
+### 2. IOMMU Groups and Firmware
 
-### 2. IOMMU Groups and UEFI Firmware
+GPU passthrough requires IOMMU support (Intel VT-d or AMD-Vi) enabled in the system firmware. The GPU's IOMMU group must be suitable for isolation. If the group contains devices that cannot also be assigned to the guest, passthrough may fail or affect the host.
 
-The motherboard and CPU must support IOMMU (Intel VT-d or AMD-Vi), and users must enable this feature in their UEFI firmware.
+VxM uses guest UEFI firmware. Secure Boot is a configurable guest setting; it does not replace the host IOMMU requirement for GPU passthrough.
 
-The secondary GPU must be in its own isolated IOMMU group. If the motherboard groups the GPU with other critical devices (like the SATA or USB controller), VxM cannot safely pass it through without also passing those devices (which usually crashes the host).
+### 3. GPU Reset Compatibility
 
-### 3. "Stubborn" Hardware (AMD Reset Bug)
+Some graphics cards do not reliably reset after a guest shuts down or restarts. This behavior varies by model and firmware. A card that does not reset correctly may need a host reboot before it can be assigned again.
 
-Some older AMD Radeon cards (e.g., Polaris/Vega architectures) suffer from the "Reset Bug," where the GPU refuses to re-initialize after the VM reboots once.
+### 4. Laptop and Mobile GPUs
 
-VxM includes logic to detect GPUs that require a ROM patch, but it does not guarantee success across vendor implementations.
-
-### 4. Laptop/Mobile GPUs
-
-Muxless laptops, where the dGPU routes through the iGPU (NVIDIA Optimus/AMD Switchable Graphics), are difficult to support. VxM will attempt to seize the dGPU for the VM, but depending on the firmware (see [2. IOMMU Groups and UEFI Firmware](Limitations#2-iommu-groups-and-uefi-firmware)), it may not work.
-
-Laptops that do have a MUX switch (where the dGPU is independent of the iGPU) are fully supported.
+Muxless laptops, where the dGPU routes through the iGPU, can be difficult to use for passthrough. The result depends on the laptop's firmware, device routing, and IOMMU groups. A MUX switch may provide a more independent GPU path, but does not guarantee passthrough compatibility.
 
 ## Software and Environment
 
 ### 1. Built for Nitrux
 
-VxM is a **specialized orchestrator for Nitrux**. It relies on Nitrux-specific paths, the immutable overlay system, the distribution's security model, and the distribution's packaged software. 
-
-> [!WARNING]
-> Using VxM in other Linux distributions is out of scope and is a fully unsupported use case. Please do not open issues regarding this use case; they will be closed.
+VxM is developed for Nitrux and depends on its supported packages and system configuration. Other Linux distributions are not a supported target and may require different setup.
 
 ### 2. Monitor DDC/CI Support
 
-The automated input switching feature relies on the DDC/CI protocol and VCP Code `0x60` (Input Source).
+Optional monitor input switching uses DDC/CI and VCP code `0x60` (Input Source). Monitor support and accepted input values vary. If the monitor does not support the required command, switch inputs using its on-screen controls.
 
-* Not all monitors support DDC/CI, and some manufacturers lock this feature.
-* If your monitor does not support this, you will have to switch inputs via the monitor's OSD manually.
+### 3. Guest Architecture and Graphics
 
-### 3. Guest OS Support
+VxM supports x86-64 and ARM64 guests. When the guest architecture differs from the host, QEMU uses software emulation, which is slower than hardware virtualization. GPU passthrough is available for supported x86-64 host and guest configurations; ARM64 guests use a standard virtual display.
 
-Linux (x86-64), Android (x86-64), and BSD (x86-64) distributions will work out of the box. VxM also includes features to effectively virtualize Windows 10/11.
+Guest operating systems need drivers for the virtual hardware presented to them. Some installation media may not include the required storage, network, display, or SPICE guest drivers.
 
-macOS (x86-64) is currently unsupported (but may work in the future). 
+### 4. Guest OS and Anti-Cheat Compatibility
 
-However, OSes that do not support UEFI booting are out of scope and are fully unsupported.
-
-### 4. Anti-Cheat Compatibility
-
-While VxM provides a near-native environment, some aggressive anti-cheat systems (e.g., Valorant's Vanguard and BattlEye) _may detect the hypervisor signature_ (even with hidden KVM state) and refuse to run, resulting in a cat-and-mouse game that VxM can't officially guarantee to support.
+VxM provides UEFI firmware and TPM support for modern guest operating systems, but it cannot guarantee compatibility with every OS, driver, or application. Some anti-cheat systems may detect a virtual machine and refuse to run.

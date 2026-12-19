@@ -1,80 +1,57 @@
 # Overview
 
-**VxM** is a specialized hypervisor orchestration utility designed exclusively for **Nitrux**. It enables multi-GPU workstations to run the host (Nitrux) and a guest (e.g., Windows 11) simultaneously, with each OS having exclusive control over its own dedicated graphics card.
+**VxM** is a virtual machine manager for **Nitrux**. Its graphical library and command-line interface can create, configure, start, and manage virtual machines. A guest can use a standard virtual display, or use a dedicated GPU through VFIO PCI passthrough when the host has suitable hardware.
 
-Unlike traditional virtualization solutions that rely on emulated graphics or translation layers (which introduce significant latency), VxM leverages **VFIO PCI passthrough** to provide the guest OS with direct, bare-metal access to hardware resources. This architecture eliminates virtualization overhead for graphics and input, making the guest indistinguishable from a natively installed OS.
+Standard virtual machines can run on a single-GPU system. GPU passthrough is an optional mode that assigns a secondary GPU to a guest through IOMMU isolation. QEMU runs as the unprivileged user for normal operation; passthrough requires privileged hardware preparation.
 
 ```mermaid
 graph TD
-    subgraph Hardware ["Workstation Hardware"]
-        iGPU["Primary GPU (Intel/AMD)"]
-        dGPU["Secondary GPU (Nvidia/AMD)"]
-        Input["Keyboard & Mouse"]
+    subgraph Host ["Host: Nitrux"]
+        User["User"]
+        VxM["VxM GUI or CLI"]
+        QEMU["QEMU / KVM"]
+        HostGPU["Host GPU"]
     end
 
-    subgraph Host ["Host: Nitrux OS"]
-        Orchestrator["VxM Orchestrator"]
-        Hyprland -->|Uses| iGPU
+    subgraph Guest ["Virtual machine"]
+        OS["Guest OS"]
+        VirtualDisplay["Standard virtual display"]
+        GuestGPU["Optional dedicated GPU"]
     end
 
-    subgraph Virtualization ["Virtualization Layer"]
-        QEMU["QEMU / KVM process"]
-        InputLinux["Input-Linux (Evdev Passthrough)"]
-    end
-
-    subgraph Guest ["Guest: Windows 11"]
-        Game["Games / Apps"]
-        Driver["Native GPU Driver"]
-    end
-
-    %% Connections
-    Input -->|Default| Hyprland
-    Input -.->|Ctrl+Ctrl Toggle| InputLinux
-    InputLinux -->|Injects| Guest
-    
-    Orchestrator -->|Manages| QEMU
-    QEMU -->|VFIO Passthrough| dGPU
-    Driver -->|Direct Access| dGPU
-    
-    %% Styling
-    style dGPU fill:#f96,stroke:#333,stroke-width:2px
-    style Guest fill:#bfb,stroke:#333,stroke-width:2px
-    style Host fill:#bbf,stroke:#333,stroke-width:2px
+    User --> VxM
+    VxM -->|Manage VM| QEMU
+    QEMU --> OS
+    OS --> VirtualDisplay
+    HostGPU -.->|Optional accelerated rendering| VirtualDisplay
+    QEMU -.->|VFIO passthrough| GuestGPU
+    OS -.-> GuestGPU
 ```
 
 ## 1. Key Features
 
-VxM automates the complex "choreography" required for hardware passthrough, which is typically done manually via shell scripts or complex libvirt XML edits.
+VxM manages virtual machines through a library and CLI, with optional hardware passthrough for systems configured for it.
 
-- **Zero-latency input**: Implements a software-based KVM using `input-linux`.
-
-- **Boot-time VFIO isolation**: Requires the selected secondary GPU and its audio function to be pre-bound to `vfio-pci`. VxM verifies the bindings before launching the VM and attempts to restore the host drivers after shutdown.
-
-- **DDC/CI display automation**: Eliminates the need to switch monitor inputs manually. VxM sends DDC commands to your monitor to physically switch inputs (e.g., from DisplayPort to HDMI) when the guest starts and stops.
-
-- **Rootless execution model**: Runs the QEMU process as an unprivileged user while handling privileged hardware preparation (hugepages reservation, device ownership) securely in the background.
-
-- **"Batteries included" approach**: Automatically manages `swtpm` for TPM 2.0 emulation and heuristically detects the correct OVMF (UEFI) firmware pairs, ensuring compatibility with modern Windows security requirements out of the box.
+- **Virtual machine library**: Create and configure guests, search the library, inspect VM information, and start or stop guests.
+- **Standard display and GPU passthrough**: Use a virtual display on single-GPU systems, or assign a dedicated secondary GPU to an x86-64 guest on supported hardware.
+- **VM operations**: Import disk images or VxM exports, clone and export VMs, manage disks and installation media, and create, restore, or delete snapshots.
+- **SPICE console**: View and control standard-display guests, including fullscreen, keyboard capture, display previews, and guest power controls.
+- **Host integration**: Configure clipboard sharing, file transfer, shared folders, USB redirection, and network port forwarding.
+- **Guest architectures**: Create x86-64 and ARM64 VMs. Running a guest architecture different from the host uses software emulation.
+- **Firmware and TPM**: Configure UEFI firmware and Secure Boot, and use a managed software TPM.
+- **GPU binding**: Configure persistent GPU binding and check whether it is active, pending a reboot, or failed to activate.
+- **Passthrough integrations**: Supports evdev input arbitration, optional DDC/CI monitor input switching, hugepages, and IVSHMEM for Looking Glass.
 
 ## 2. What is VxM?
 
-- **A hardware orchestrator**: It is primarily a tool for managing hardware resources (GPUs, input devices, monitors) and assigning them to a virtual machine.
-
-- **Built by and for Nitrux**: We build VxM to integrate with Nitrux's immutable root architecture, overlay system, and security model.
-
-- **A "Dual-Boot" killer**: We design it for users who need to run high-performance workloads (gaming, CAD, Adobe Suite) in a secondary OS without rebooting their machine.
+- **A desktop VM manager**: VxM covers common VM creation, configuration, console, and storage workflows through a graphical application and CLI.
+- **A hardware orchestrator**: It can prepare and assign PCI devices to a VM when using GPU passthrough.
+- **Built for Nitrux**: The project targets Nitrux and its packaged software and system configuration.
+- **A way to run another OS without rebooting**: Use a standard virtual display for general VM workloads, or configure GPU passthrough for a guest that needs direct access to a dedicated graphics card.
 
 ## 3. What VxM isn't?
 
-- **Not a general-purpose VM manager**: It is not a replacement for VirtualBox, GNOME Boxes, or virt-manager. We did not design it for running server clusters, headless instances, or software-rendered VMs.
-
-- **Not for single-GPU systems**: VxM **strictly requires** at least two GPUs (e.g., an iGPU for the host and a dGPU for the guest). It does not support single-GPU passthrough scenarios.
-
-- **Not an emulation layer**: It does not translate graphics calls (like VirGL or Venus). If you do not have a secondary GPU to pass through, VxM will not function.
-
-- **A closed or proprietary software or a cross-distro utility**. While VxM is designed specifically for Nitrux and doesn't aim for compatibility with other distributions (even if its building blocks do), it remains fully open-source. PRs are welcome.
-
-- **Not a container, runtime, Live USB creator, Linux distro, desktop environment, or—for the record—proprietary software.**
-
-> [!NOTE]
-> We don't know why anyone would think that, but one can never know, so let's clarify.
+- **Not a single-GPU passthrough tool**: VxM's standard virtual display works with one GPU, but GPU passthrough requires a dedicated secondary GPU. Assigning the GPU that drives the host session can interrupt the host display.
+- **Not a container or a live USB creator**: VxM creates and runs virtual machines with QEMU.
+- **Not a cross-distribution support promise**: VxM is developed for Nitrux. Other distributions may require different packages and configuration and are not a supported target.
+- **Not proprietary software**: VxM is open source and licensed under BSD-3-Clause.
